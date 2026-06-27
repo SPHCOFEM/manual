@@ -385,7 +385,7 @@ MATLAB description:
 \texttt{saver = [\%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d];}
 \end{tcolorbox}
 
-Keyword \texttt{SAVE} is not necessary in the input file. Using \texttt{saver} is MATLAB is necesssary due to tthe collision with a standard MATLAB keyword. Default values are:
+Keyword \texttt{SAVE} is not necessary in the input file. Using \texttt{saver} is MATLAB is necesssary due to the collision with a standard MATLAB keyword. Default values are:
 
 \begin{tabular}{|L{1.6in}|C{1in}|C{1in}|C{0.8in}|L{0.8in}|}
 \hline
@@ -564,7 +564,7 @@ FUNCT \%d \%d \%f \%f \%f \%f \\
  \%f \%f}
 \end{tcolorbox}
 
-MATLAB definition (for more material models add lines the material matrix):
+MATLAB definition (for more functions add lines the material matrix):
 
 \begin{tcolorbox}
 \texttt{funct = [\%d, \%d; \\
@@ -760,7 +760,7 @@ Keyword description (for more contact models repeat the contact line):
 \texttt{CONTACT \%d \%d \%d \%d \%f \%f \%f \%f \%f}
 \end{tcolorbox}
 
-MATLAB definition (for more material models add lines the contact matrix):
+MATLAB definition (for more contacts add lines the contact matrix):
 
 \begin{tcolorbox}
 \texttt{contact = [\%d, \%d, \%d, \%d, \%f, \%f, \%f, \%f \%f; \\
@@ -769,7 +769,7 @@ MATLAB definition (for more material models add lines the contact matrix):
 \%d, \%d, \%d, \%d, \%f, \%f, \%f, \%f \%f];}
 \end{tcolorbox}
 
-Keyword \texttt{CONTACT} is not necessary in the input file.
+Keyword \texttt{CONTACT} is not necessary in the input file, if there is no contact.
 
 Contacts implemented:
 
@@ -833,7 +833,7 @@ Keyword definition (for more material models repeat the particle line):
 \texttt{SNODE \%d \%d \%f \%f \%f \%f} \\
 \end{tcolorbox}
 
-MATLAB definition (for more material models add lines the particle matrix):
+MATLAB definition (for more particles add lines the particle matrix):
 
 \begin{tcolorbox}
 \texttt{snode = [\%d, \%d, \%f, \%f, \%f, \%f, \%f; \\
@@ -870,7 +870,7 @@ Keyword definition (for more material models repeat the node line):
 \texttt{BNODE \%d \%f \%f \%f}
 \end{tcolorbox}
 
-MATLAB definition (for more material models add lines the node matrix):
+MATLAB definition (for more nodes add lines the node matrix):
 
 \begin{tcolorbox}
 \texttt{bnode = [\%d, \%f, \%f, \%f; \\
@@ -907,7 +907,7 @@ Keyword definition (for more material models repeat the element line):
 \texttt{BELEM \%d \%d \%d \%d \%d \%d}
 \end{tcolorbox}
 
-MATLAB definition (for more material models add lines the element matrix):
+MATLAB definition (for more elements add lines the element matrix):
 
 \begin{tcolorbox}
 \texttt{snode = [\%d, \%d, \%d, \%d, \%d, \%d; \\
@@ -916,7 +916,7 @@ MATLAB definition (for more material models add lines the element matrix):
 \%d, \%d, \%d, \%d, \%d, \%d];}
 \end{tcolorbox}
 
-Keyword \texttt{BELEM} is not necessary in the input file.
+Keyword \texttt{BELEM} is not necessary in the input file, if there is no boundary element.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -942,7 +942,7 @@ Keyword definition (for more material models repeat the initial pressure line):
 \texttt{INPRE \%d \%f}
 \end{tcolorbox}
 
-MATLAB definition (for more material models add lines the initial pressure matrix):
+MATLAB definition (for more initial pressures add lines the initial pressure matrix):
 
 \begin{tcolorbox}
 \texttt{inpre = [\%d, \%f; \\
@@ -951,7 +951,7 @@ MATLAB definition (for more material models add lines the initial pressure matri
 \%d, \%f];}
 \end{tcolorbox}
 
-Keyword \texttt{INPRE} is not necessary in the input file.
+Keyword \texttt{INPRE} is not necessary in the input file, if there is no initial pressure.
 
 \newpage
 
@@ -979,7 +979,7 @@ Keyword definition (for more material models repeat the initial velocity line):
 \texttt{INVEL \%d \%f \%f \%f \%f \%f \%f \%d}
 \end{tcolorbox}
 
-MATLAB definition (for more material models add lines the initial velocity matrix):
+MATLAB definition (for more initial velocities add lines the initial velocity matrix):
 
 \begin{tcolorbox}
 \texttt{invel = [\%d, \%f, \%f, \%f, \%f, \%f, \%f, \%d; \\
@@ -988,7 +988,7 @@ MATLAB definition (for more material models add lines the initial velocity matri
 \%d, \%f, \%f, \%f, \%f, \%f, \%f, \%d];}
 \end{tcolorbox}
 
-Keyword \texttt{INVEL} is not necessary in the input file.
+Keyword \texttt{INVEL} is not necessary in the input file, if there is no initial velocity.
 
 \newpage
 
@@ -1016,7 +1016,7 @@ Keyword definition (for more material models repeat the acceleration field line)
 \texttt{ACFLD \%d \%d \%x \%x \%x \%d}
 \end{tcolorbox}
 
-MATLAB definition (for more material models add lines the acceleration field matrix):
+MATLAB definition (for more acceleration fields add lines the acceleration field matrix):
 
 \begin{tcolorbox}
 \texttt{acfld = [\%d, \%d, \%x, \%x, \%x; \\
@@ -1025,7 +1025,7 @@ MATLAB definition (for more material models add lines the acceleration field mat
 \%d, \%d, \%x, \%x, \%x, \%d];}
 \end{tcolorbox}
 
-Keyword \texttt{ACFLD} is not necessary in the input file.
+Keyword \texttt{ACFLD} is not necessary in the input file, if there is no acceleration field.
 
 Variable possible values:
 
@@ -1066,7 +1066,7 @@ Keyword definition (for more material models repeat the nodal force field line):
 \texttt{FORCE \%d \%f \%f \%f \%f \%f \%f \%d}
 \end{tcolorbox}
 
-MATLAB definition (for more material models add lines the nodal force field matrix):
+MATLAB definition (for more forces add lines the nodal force field matrix):
 
 \begin{tcolorbox}
 \texttt{force = [\%d, \%f, \%f, \%f, \%f, \%f, \%f, \%d; \\
@@ -1075,7 +1075,7 @@ MATLAB definition (for more material models add lines the nodal force field matr
 \%d, \%f, \%f, \%f, \%f, \%f, \%f, \%d];}
 \end{tcolorbox}
 
-Keyword \texttt{FORCE} is not necessary in the input file.
+Keyword \texttt{FORCE} is not necessary in the input file, if there is no force.
 
 Variable possible values:
 
@@ -1122,7 +1122,7 @@ Keyword definition (for more material models repeat the nodal damping field line
 \texttt{NDAMP \%d \%f \%f \%f} \\
 \end{tcolorbox}
 
-MATLAB definition (for more material models add lines the nodal damping field matrix):
+MATLAB definition (for more nodal dampings add lines the nodal damping field matrix):
 
 \begin{tcolorbox}
 \texttt{ndamp = [\%d, \%f, \%f, \%f; \\
@@ -1131,7 +1131,7 @@ MATLAB definition (for more material models add lines the nodal damping field ma
 \%d, \%f, \%f, \%f];}
 \end{tcolorbox}
 
-Keyword \texttt{NDAMP} is not necessary in the input file.
+Keyword \texttt{NDAMP} is not necessary in the input file, if there is no nodal damping.
 
 \newpage
 
@@ -1159,7 +1159,7 @@ Keyword definition (for more material models repeat the boundary condition line)
 \texttt{BOUNC \%d \%d \%d \%d \%d \%d \%d \%d \%d}
 \end{tcolorbox}
 
-MATLAB definition (for more material models add lines the boundary condition matrix):
+MATLAB definition (for more boundary conditions add lines the boundary condition matrix):
 
 \begin{tcolorbox}
 \texttt{bounc = [\%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d; \\
@@ -1168,7 +1168,7 @@ MATLAB definition (for more material models add lines the boundary condition mat
 \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d, \%d];}
 \end{tcolorbox}
 
-Keyword \texttt{BOUNC} is not necessary in the input file.
+Keyword \texttt{BOUNC} is not necessary in the input file, if there is no boundary condition.
 
 Boundary conditions implemented:
 
