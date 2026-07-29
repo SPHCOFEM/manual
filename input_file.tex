@@ -716,7 +716,7 @@ Type & \texttt{dom} & \texttt{rho} & \texttt{mu} & \texttt{T} & \texttt{kappa} &
 \hline
 7 & $d$ & $\rho$ & $G$ & $K$ & $p_0$ & $\gamma$ & --- & --- & --- & --- \\ \hline
 8 & $d$ & $\rho$ & --- & --- & --- & --- & --- & --- & --- & --- \\ \hline
-9 & $d$ & $\rho$ & $c_1^{****}$ & $c_2$ & $c_3$ & $c_4$ & $c_5$ & $c_6$ & $c_7$ & $c_8$ \\ \hline
+9 & $d$ & $\rho$ & $c_1^{****}$ & $c_2^{****}$ & $c_3^{****}$ & $c_4^{****}$ & $c_5^{****}$ & $c_6^{****}$ & $c_7^{****}$ & $c_8^{****}$ \\ \hline
 \hline
 \rowcolor{mygray}\multicolumn{11}{|c|}{Fluid SPH with tension}\\ \hline
 \hline
@@ -735,7 +735,7 @@ $^{**}$Thickness of memrane or shell element in 3D (triangle defined by $N_3=N_4
 
 $^{***}$Thickness of triangle or rectangle element in 2D (triangle defined by $N_3=N_4$).
 
-$^{****}$$c$ = user coefficient.
+$^{****}$User coefficients ($c_1$, $c_2$, $c_3$, $c_4$, $c_5$, $c_6$, $c_7$, $c_8$).
 
 Variable \texttt{dom} represent possibility to divide the model into several domains $d\in\{1, 2, 3, \dots\}$. Particles, nodes and elements in different domains do not interact (either by smoothing or by contacts).
 
