@@ -708,15 +708,14 @@ Type & \texttt{dom} & \texttt{rho} & \texttt{mu} & \texttt{T} & \texttt{kappa} &
 & & & & & $t^{**}$ (3D) & & & & & \\ \hline
 \multirow{2}{*}{5} & \multirow{2}{*}{$d$} & \multirow{2}{*}{$\rho$} & \multirow{2}{*}{$\nu$} & \multirow{2}{*}{$E$} & $A^*$ (2D, 3D) & \multirow{2}{*}{$b$} & --- & --- & --- & --- \\ \cline{6-6}\cline{8-11}
 & & & & & $t^{**}$ & & & & & \\ \hline
-\multirow{3}{*}{6} & \multirow{3}{*}{$d$} & \multirow{3}{*}{$\rho$} & \multirow{3}{*}{$\nu$} & \multirow{3}{*}{$E$} & $A^*$ (2D, 3D) & \multirow{3}{*}{$b$} & --- & --- & --- & --- \\ \cline{6-6}\cline{8-11}
-& & & & & $t^{***}$ (2D) & & --- & --- & --- & --- \\ \cline{6-6}\cline{8-11}
-& & & & & --- (tertahedron) & & --- & --- & --- & --- \\ \hline
+\multirow{2}{*}{6} & \multirow{2}{*}{$d$} & \multirow{2}{*}{$\rho$} & \multirow{2}{*}{$\nu$} & \multirow{2}{*}{$E$} & $t^{***}$ (2D) & \multirow{2}{*}{$b$} & --- & --- & --- & --- \\ \cline{6-6}\cline{8-11}
+& & & & & ---$^{****}$ (3D) & & --- & --- & --- & --- \\ \hline
 \hline
 \rowcolor{mygray}\multicolumn{11}{|c|}{Solid SPH}\\ \hline
 \hline
 7 & $d$ & $\rho$ & $G$ & $K$ & $p_0$ & $\gamma$ & --- & --- & --- & --- \\ \hline
 8 & $d$ & $\rho$ & --- & --- & --- & --- & --- & --- & --- & --- \\ \hline
-9 & $d$ & $\rho$ & $c_1^{****}$ & $c_2^{****}$ & $c_3^{****}$ & $c_4^{****}$ & $c_5^{****}$ & $c_6^{****}$ & $c_7^{****}$ & $c_8^{****}$ \\ \hline
+9 & $d$ & $\rho$ & $c_1^{*****}$ & $c_2^{*****}$ & $c_3^{*****}$ & $c_4^{*****}$ & $c_5^{*****}$ & $c_6^{*****}$ & $c_7^{*****}$ & $c_8^{*****}$ \\ \hline
 \hline
 \rowcolor{mygray}\multicolumn{11}{|c|}{Fluid SPH with tension}\\ \hline
 \hline
@@ -735,9 +734,13 @@ $^{**}$Thickness of memrane or shell element in 3D (triangle defined by $N_3=N_4
 
 $^{***}$Thickness of triangle or rectangle element in 2D (triangle defined by $N_3=N_4$).
 
-$^{****}$User coefficients ($c_1$, $c_2$, $c_3$, $c_4$, $c_5$, $c_6$, $c_7$, $c_8$).
+$^{****}$Free parameter for tetrahedron in 3D.
+
+$^{*****}$User coefficients ($c_1$, $c_2$, $c_3$, $c_4$, $c_5$, $c_6$, $c_7$, $c_8$).
 
 Variable \texttt{dom} represent possibility to divide the model into several domains $d\in\{1, 2, 3, \dots\}$. Particles, nodes and elements in different domains do not interact (either by smoothing or by contacts).
+
+--- stands for free parameters.
 
 \newpage
 
