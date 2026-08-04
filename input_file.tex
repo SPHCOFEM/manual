@@ -648,19 +648,19 @@ Materials implemented:
 & 2 & Liquid EOS & Material bulk modulus $K$ \\ \cline{2-4}
 & 3 & Liquid EOS (SPH) & $K=\rho c^2$ \\ \hline
 \hline
-\rowcolor{mygray}\multicolumn{4}{|c|}{Linear elastic solid FEM (elements with nodes $N_1$, $N_2$, $N_3$, $N_4$ )} \\ \hline
+\rowcolor{mygray}\multicolumn{4}{|c|}{Linear elastic solid FEM (elements with nodes $N_1$, $N_2$, $N_3$, $N_4$)} \\ \hline
 \hline
 1D & 4, 5, 6 & Mass point & Takes $N_1$ into account \\ \hline
 \multirow{4}{*}{2D} & 4 & Bar & Takes $N_1$ and $N_2$ into account \\ \cline{2-4}
 & 5 & Beam & Takes $N_1$ and $N_2$ into account \\ \cline{2-4}
 & \multirow{2}{*}{6} & Triangle & $N_4=N_3$ \\ \cline{3-4}
-& & Rectangle & --- \\ \hline 
+& & Quad & --- \\ \hline 
 \multirow{7}{*}{3D} & \multirow{3}{*}{4} & Bar & {\it Not implemented} \\ \cline{3-4}
 & & Triangle membrane & {\it Only for contact} \\ \cline{3-4}
-& & Rectangle membrane & {\it Not implemented} \\ \cline{2-4}
+& & Quad membrane$^*$ & {\it Not implemented} \\ \cline{2-4}
 & \multirow{3}{*}{5} & Beam & {\it Not implemented} \\ \cline{3-4}
 & & Triangle shell & {\it Only for contact} \\ \cline{3-4}
-& & Rectangle shell$^*$ & {\it Not implemented} \\ \cline{2-4}
+& & Quad shell$^*$ & {\it Not implemented} \\ \cline{2-4}
 & 6 & Tetrahedron & --- \\ \hline 
 \hline
 \rowcolor{mygray}\multicolumn{4}{|c|}{Solid SPH} \\ \hline
@@ -671,18 +671,36 @@ Materials implemented:
 \hline
 \rowcolor{mygray}\multicolumn{4}{|c|}{Fluid EOS with tension}\\ \hline
 \hline
-\multirow{2}{*}{1D, 2D, 3D} & 12 & \multicolumn{2}{l|}{Type 2 with inter-particle tension} \\ \cline{2-4}
-& 13 & \multicolumn{2}{l|}{Type 3 with inter-particle tension} \\ \hline
+\multirow{2}{*}{1D, 2D, 3D} & 12 & Type 2 with inter-particle tension & --- \\ \cline{2-4}
+& 13 & Type 3 with inter-particle tension & --- \\ \hline
 \hline
 \rowcolor{mygray}\multicolumn{4}{|c|}{SPH with Mue-Gr\"uneisen EOS}\\ \hline
 \hline
-\multirow{2}{*}{1D, 2D, 3D} & 23 & \multicolumn{2}{l|}{Type 3 with Mue-Gr\"uneisen EOS} \\ \cline{2-4}
-& 27 & \multicolumn{2}{l|}{Type 7 with Mue-Gr\"uneisen EOS} \\ \hline
+\multirow{2}{*}{1D, 2D, 3D} & 23 & Type 3 with Mue-Gr\"uneisen EOS & --- \\ \cline{2-4}
+& 27 & Type 7 with Mue-Gr\"uneisen EOS & --- \\ \hline
 \end{tabular}
+
+%\begin{tabular}{|c|c|l|l|}
+%\hline
+%\rowcolor{mygray}\multicolumn{4}{|c|}{Contact FEM$^{**}$ (elements with nodes $N_1$, $N_2$, $N_3$, $N_4$)} \\ \hline
+%\hline
+%1D & 34 & Mass point & {\it Not implemented} \\ \hline
+%\multirow{3}{*}{2D} & \multirow{3}{*}{34} & Line & {\it Not implemented} \\ \cline{3-4}
+%& & Triangle & {\it Not implemented} \\ \cline{3-4}
+%& & Quad & {\it Not implemented} \\ \hline 
+%\multirow{4}{*}{3D} & \multirow{4}{*}{34} & Line & {\it Not implemented} \\ \cline{3-4}
+%& & Triangle & {\it Not implemented} \\ \cline{3-4}
+%& & Quad & {\it Not implemented} \\ \cline{3-4}
+%& & Tetrahedron & {\it Not implemented} \\ \hline 
+%\end{tabular}
 
 $^*$Not possible for rigid body material type 0. For rigid body material type 0, only triangular elements are possible as 2D representation in 3D.
 
-Variable constitutive parameters (--- means that the particular variable is not taken into account):
+$^{**}$Material without any stiffness to represent contact interface or inner filling.
+
+\newpage
+
+Variable constitutive parameters:
 
 \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
 \hline
@@ -705,17 +723,17 @@ Type & \texttt{dom} & \texttt{rho} & \texttt{mu} & \texttt{T} & \texttt{kappa} &
 \rowcolor{mygray}\multicolumn{11}{|c|}{Solid FEM}\\ \hline
 \hline
 \multirow{2}{*}{4} & \multirow{2}{*}{$d$} & \multirow{2}{*}{$\rho$} & \multirow{2}{*}{$\nu$} & \multirow{2}{*}{$E$} & $A^*$ (2D, 3D) & \multirow{2}{*}{$b$} & --- & --- & --- & --- \\ \cline{6-6}\cline{8-11}
-& & & & & $t^{**}$ (3D) & & & & & \\ \hline
+& & & & & $t^{**}$ (3D) & & --- & --- & --- & ---\\ \hline
 \multirow{2}{*}{5} & \multirow{2}{*}{$d$} & \multirow{2}{*}{$\rho$} & \multirow{2}{*}{$\nu$} & \multirow{2}{*}{$E$} & $A^*$ (2D, 3D) & \multirow{2}{*}{$b$} & --- & --- & --- & --- \\ \cline{6-6}\cline{8-11}
-& & & & & $t^{**}$ & & & & & \\ \hline
+& & & & & $t^{**}$ (3D) & & --- & --- & --- & ---\\ \hline
 \multirow{2}{*}{6} & \multirow{2}{*}{$d$} & \multirow{2}{*}{$\rho$} & \multirow{2}{*}{$\nu$} & \multirow{2}{*}{$E$} & $t^{***}$ (2D) & \multirow{2}{*}{$b$} & --- & --- & --- & --- \\ \cline{6-6}\cline{8-11}
-& & & & & ---$^{****}$ (3D) & & --- & --- & --- & --- \\ \hline
+& & & & & --- (3D) & & --- & --- & --- & --- \\ \hline
 \hline
 \rowcolor{mygray}\multicolumn{11}{|c|}{Solid SPH}\\ \hline
 \hline
 7 & $d$ & $\rho$ & $G$ & $K$ & $p_0$ & $\gamma$ & --- & --- & --- & --- \\ \hline
 8 & $d$ & $\rho$ & --- & --- & --- & --- & --- & --- & --- & --- \\ \hline
-9 & $d$ & $\rho$ & $c_1^{*****}$ & $c_2^{*****}$ & $c_3^{*****}$ & $c_4^{*****}$ & $c_5^{*****}$ & $c_6^{*****}$ & $c_7^{*****}$ & $c_8^{*****}$ \\ \hline
+9 & $d$ & $\rho$ & $c_1^{****}$ & $c_2^{****}$ & $c_3^{****}$ & $c_4^{****}$ & $c_5^{****}$ & $c_6^{****}$ & $c_7^{****}$ & $c_8^{****}$ \\ \hline
 \hline
 \rowcolor{mygray}\multicolumn{11}{|c|}{Fluid SPH with tension}\\ \hline
 \hline
@@ -726,21 +744,23 @@ Type & \texttt{dom} & \texttt{rho} & \texttt{mu} & \texttt{T} & \texttt{kappa} &
 \hline
 23 & $d$ & $\rho$ & $\mu$ & --- & $p_0$ & --- & s & $\Gamma_0$ & --- & --- \\ \hline
 27 & $d$ & $\rho$ & $G$ & $K$ & $p_0$ & --- & s & $\Gamma_0$ & --- & --- \\ \hline
+%\hline
+%\rowcolor{mygray}\multicolumn{11}{|c|}{Contact FEM}\\ \hline
+%\hline
+%34 & $d$ & $\rho$ & --- & $E$ & --- & --- & --- & --- & --- & --- \\ \hline
 \end{tabular}
+
+--- means that the variable in this particular position is not taken into account.
 
 $^*$Cross-sectional area $A$ for bar or beam element in 2D and 3D ($N_2=N_3=N_4$).
 
 $^{**}$Thickness of memrane or shell element in 3D (triangle defined by $N_3=N_4$).
 
-$^{***}$Thickness of triangle or rectangle element in 2D (triangle defined by $N_3=N_4$).
+$^{***}$Thickness of triangle or quad element in 2D (triangle defined by $N_3=N_4$).
 
-$^{****}$Free parameter for tetrahedron in 3D.
-
-$^{*****}$User coefficients ($c_1$, $c_2$, $c_3$, $c_4$, $c_5$, $c_6$, $c_7$, $c_8$).
+$^{****}$User coefficients ($c_1$, $c_2$, $c_3$, $c_4$, $c_5$, $c_6$, $c_7$, $c_8$).
 
 Variable \texttt{dom} represent possibility to divide the model into several domains $d\in\{1, 2, 3, \dots\}$. Particles, nodes and elements in different domains do not interact (either by smoothing or by contacts).
-
---- stands for free parameters.
 
 \newpage
 
