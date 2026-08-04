@@ -1,4 +1,4 @@
-\subsection{Input file}
+force\subsection{Input file}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -655,18 +655,18 @@ Materials implemented:
 & 5 & Beam & Takes $N_1$ and $N_2$ into account \\ \cline{2-4}
 & \multirow{2}{*}{6} & Triangle & $N_4=N_3$ \\ \cline{3-4}
 & & Quad & --- \\ \hline 
-\multirow{7}{*}{3D} & \multirow{3}{*}{4} & Bar & {\it Not implemented} \\ \cline{3-4}
+\multirow{7}{*}{3D} & \multirow{3}{*}{4} & Bar & {\it Not implemented in current version} \\ \cline{3-4}
 & & Triangle membrane & {\it Only for contact} \\ \cline{3-4}
-& & Quad membrane$^*$ & {\it Not implemented} \\ \cline{2-4}
-& \multirow{3}{*}{5} & Beam & {\it Not implemented} \\ \cline{3-4}
+& & Quad membrane$^*$ & {\it Not implemented in current version} \\ \cline{2-4}
+& \multirow{3}{*}{5} & Beam & {\it Not implemented in current version} \\ \cline{3-4}
 & & Triangle shell & {\it Only for contact} \\ \cline{3-4}
-& & Quad shell$^*$ & {\it Not implemented} \\ \cline{2-4}
+& & Quad shell$^*$ & {\it Not implemented in current version} \\ \cline{2-4}
 & 6 & Tetrahedron & --- \\ \hline 
 \hline
 \rowcolor{mygray}\multicolumn{4}{|c|}{Solid SPH} \\ \hline
 \hline
 \multirow{3}{*}{1D, 2D, 3D} & 7 & Linear elastodynamics (Hookean) & --- \\ \cline{2-4}
-& 8 & Elastodynamics (Neo-Hookean) & {\it Not implemented} \\ \cline{2-4}
+& 8 & Elastodynamics (Neo-Hookean) & {\it Not implemented in current version} \\ \cline{2-4}
 & 9 & User-defined & In {\it user\_defined\_material.c} \\ \hline
 \hline
 \rowcolor{mygray}\multicolumn{4}{|c|}{Fluid EOS with tension}\\ \hline
@@ -684,14 +684,14 @@ Materials implemented:
 %\hline
 %\rowcolor{mygray}\multicolumn{4}{|c|}{Contact FEM$^{**}$ (elements with nodes $N_1$, $N_2$, $N_3$, $N_4$)} \\ \hline
 %\hline
-%1D & 34 & Mass point & {\it Not implemented} \\ \hline
-%\multirow{3}{*}{2D} & \multirow{3}{*}{34} & Line & {\it Not implemented} \\ \cline{3-4}
-%& & Triangle & {\it Not implemented} \\ \cline{3-4}
-%& & Quad & {\it Not implemented} \\ \hline 
-%\multirow{4}{*}{3D} & \multirow{4}{*}{34} & Line & {\it Not implemented} \\ \cline{3-4}
-%& & Triangle & {\it Not implemented} \\ \cline{3-4}
-%& & Quad & {\it Not implemented} \\ \cline{3-4}
-%& & Tetrahedron & {\it Not implemented} \\ \hline 
+%1D & 34 & Mass point & {\it Not implemented in current version} \\ \hline
+%\multirow{3}{*}{2D} & \multirow{3}{*}{34} & Line & {\it Not implemented in current version} \\ \cline{3-4}
+%& & Triangle & {\it Not implemented in current version} \\ \cline{3-4}
+%& & Quad & {\it Not implemented in current version} \\ \hline 
+%\multirow{4}{*}{3D} & \multirow{4}{*}{34} & Line & {\it Not implemented in current version} \\ \cline{3-4}
+%& & Triangle & {\it Not implemented in current version} \\ \cline{3-4}
+%& & Quad & {\it Not implemented in current version} \\ \cline{3-4}
+%& & Tetrahedron & {\it Not implemented in current version} \\ \hline 
 %\end{tabular}
 
 $^*$Not possible for rigid body material type 0. For rigid body material type 0, only triangular elements are possible as 2D representation in 3D.
@@ -1100,6 +1100,8 @@ MATLAB definition (for more forces add lines the nodal force field matrix):
 
 Keyword \texttt{FORCE} is not necessary in the input file, if there is no force.
 
+\newpage
+
 Variable possible values:
 
 \begin{tabular}{|l|c|c|c|l|}
@@ -1123,6 +1125,45 @@ Variable possible values:
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\subsubsection{Nodal mass}
+
+Keyword \texttt{NMASS} defines the added mass concentrated to particles and/or nodes. Each row concerns of the number of the particle or the node \texttt{n} (\texttt{\%d}) and the added masses to three dimensions \texttt{rx} (\texttt{\%f}), \texttt{ry} (\texttt{\%f}) and \texttt{rz} (\texttt{\%f}).
+
+Variable description:
+
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\multirow{2}{*}{Keyword} & \multicolumn{4}{c|}{Variables} \\ \cline{2-5}
+& \%d & \%f & \%f & \%f \\ \hline
+\texttt{NMASS} & \texttt{n} & \texttt{rx} & \texttt{ry} & \texttt{rz} \\ \hline
+\end{tabular}
+
+Keyword definition (for more nodal dampings add lines the nodal damping field line):
+
+\begin{tcolorbox}
+\texttt{NMASS \%d \%f \%f \%f} \\
+\texttt{NMASS \%d \%f \%f \%f} \\
+... \\
+\texttt{NMASS \%d \%f \%f \%f} \\
+\end{tcolorbox}
+
+MATLAB definition (for more added masses add lines to the added mass matrix):
+
+\begin{tcolorbox}
+\texttt{ndamp = [\%d, \%f, \%f, \%f; \\
+\%d, \%f, \%f, \%f; \\
+... \\
+\%d, \%f, \%f, \%f];}
+\end{tcolorbox}
+
+Keyword \texttt{NMASS} is not necessary in the input file, if there is no additional mass.
+
+{\it Keyword \texttt{NMASS} is not implemnted in the current version.}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsubsection{Nodal damping}
 
 Keyword \texttt{NDAMP} defines the damping of the boundary nodes. Each row concerns of the nodal number \texttt{n} (\texttt{\%d}) and the damping \texttt{dx} (\texttt{\%f}), \texttt{dy} (\texttt{\%f}) and \texttt{dz} (\texttt{\%f}).
@@ -1133,10 +1174,10 @@ Variable description:
 \hline
 \multirow{2}{*}{Keyword} & \multicolumn{4}{c|}{Variables} \\ \cline{2-5}
 & \%d & \%f & \%f & \%f \\ \hline
-\texttt{NDAMP} & \texttt{n} & \texttt{fx} & \texttt{fy} & \texttt{fz} \\ \hline
+\texttt{NDAMP} & \texttt{n} & \texttt{dx} & \texttt{dy} & \texttt{dz} \\ \hline
 \end{tabular}
 
-Keyword definition (for more material models repeat the nodal damping field line):
+Keyword definition (for more nodal dampings add lines the nodal damping field line):
 
 \begin{tcolorbox}
 \texttt{NDAMP \%d \%f \%f \%f} \\
