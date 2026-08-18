@@ -702,6 +702,7 @@ $^{**}$Material without any stiffness to represent contact interface or inner fi
 
 Variable constitutive parameters:
 
+\hskip-15mm
 \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
 \hline
 \rowcolor{mygray}\multicolumn{11}{|c|}{MATER}\\ \hline
@@ -711,8 +712,8 @@ Type & \texttt{dom} & \texttt{rho} & \texttt{mu} & \texttt{T} & \texttt{kappa} &
 \hline
 \rowcolor{mygray}\multicolumn{11}{|c|}{Rigid body}\\ \hline
 \hline
-\multirow{2}{*}{0} & $d$ & $\rho$ & $G$ & $K$ & --- & $\gamma$ & \multirow{2}{*}{$COG$} & \multirow{2}{*}{$N_1$} & \multirow{2}{*}{$N_2$} & \multirow{2}{*}{$N_3$} \\ \cline{2-7}
-& $d$ & $-\rho$ & $m$ & $I_1$ & $I_2$ & $I_3$ & & & & \\ \hline
+\multirow{2}{*}{0} & $d$ & $\rho$ & $G$ & $K$ & --- & $\gamma$ & \multirow{2}{*}{$COG$} & $N_1$ (2D, 3D) & $N_2$ (2D, 3D) & $N_3$ (3D) \\ \cline{2-7}\cline{9-11}
+& $d$ & $-\rho$ & $m$ & $I_1$ & $I_2$ & $I_3$ & & --- (1D) & --- (1D) & --- (1D, 2D) \\ \hline
 \hline
 \rowcolor{mygray}\multicolumn{11}{|c|}{Fluid SPH}\\ \hline
 \hline
@@ -1067,6 +1068,45 @@ Variable possible values:
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\subsubsection{Added mass}
+
+Keyword \texttt{AMASS} defines the added mass concentrated to particles and/or nodes. Each row concerns of the number of the particle or the node \texttt{n} (\texttt{\%d}) and the added masses to three dimensions \texttt{rx} (\texttt{\%f}), \texttt{ry} (\texttt{\%f}) and \texttt{rz} (\texttt{\%f}).
+
+Variable description:
+
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\multirow{2}{*}{Keyword} & \multicolumn{4}{c|}{Variables} \\ \cline{2-5}
+& \%d & \%f & \%f & \%f \\ \hline
+\texttt{AMASS} & \texttt{n} & \texttt{rx} & \texttt{ry} & \texttt{rz} \\ \hline
+\end{tabular}
+
+Keyword definition (for more nodal dampings add lines the nodal damping field line):
+
+\begin{tcolorbox}
+\texttt{AMASS \%d \%f \%f \%f} \\
+\texttt{AMASS \%d \%f \%f \%f} \\
+... \\
+\texttt{AMASS \%d \%f \%f \%f} \\
+\end{tcolorbox}
+
+MATLAB definition (for more added masses add lines to the added mass matrix):
+
+\begin{tcolorbox}
+\texttt{amass = [\%d, \%f, \%f, \%f; \\
+\%d, \%f, \%f, \%f; \\
+... \\
+\%d, \%f, \%f, \%f];}
+\end{tcolorbox}
+
+Keyword \texttt{AMASS} is not necessary in the input file, if there is no additional mass.
+
+{\it Keyword \texttt{AMASS} is not implemnted in the current version.}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsubsection{Nodal force}
 
 Keyword \texttt{FORCE} defines the force acting on the nodes for both particles and boundary nodes. Each row concerns the particle or nodal number \texttt{n} (\texttt{\%d}), the acceleration field type \texttt{type} (\texttt{\%d}) and the forces \texttt{fx} (\texttt{\%f}), \texttt{fy} (\texttt{\%f}) and \texttt{fz} (\texttt{\%f}) and the moments \texttt{fx} (\texttt{\%f}), \texttt{fy} (\texttt{\%f}) and \texttt{fz} (\texttt{\%f}) and the moments \texttt{mx} (\texttt{\%f}), \texttt{my} (\texttt{\%f}) and \texttt{mz} (\texttt{\%f}) in the coordinate system frame \texttt{frame} (\texttt{\%d}). Moments \texttt{mx}, \texttt{my}, \texttt{mz} and \texttt{frame} are ignored if the particle or the node, on which the nodal force is specified, is not a centre of gravity of a rigid body.
@@ -1120,45 +1160,6 @@ Variable possible values:
 \multirow{2}{*}{z-moment} & \multirow{2}{*}{\texttt{mz}} & 0 & \texttt{m} & Constant $m_z$ = \texttt{mz} \\ \cline{3-5}
 & & 1 & \texttt{d} & Function \texttt{az} prescribing $m_z(t)$ \\ \hline
 \end{tabular}
-
-\newpage
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\subsubsection{Nodal mass}
-
-Keyword \texttt{NMASS} defines the added mass concentrated to particles and/or nodes. Each row concerns of the number of the particle or the node \texttt{n} (\texttt{\%d}) and the added masses to three dimensions \texttt{rx} (\texttt{\%f}), \texttt{ry} (\texttt{\%f}) and \texttt{rz} (\texttt{\%f}).
-
-Variable description:
-
-\begin{tabular}{|l|c|c|c|c|}
-\hline
-\multirow{2}{*}{Keyword} & \multicolumn{4}{c|}{Variables} \\ \cline{2-5}
-& \%d & \%f & \%f & \%f \\ \hline
-\texttt{NMASS} & \texttt{n} & \texttt{rx} & \texttt{ry} & \texttt{rz} \\ \hline
-\end{tabular}
-
-Keyword definition (for more nodal dampings add lines the nodal damping field line):
-
-\begin{tcolorbox}
-\texttt{NMASS \%d \%f \%f \%f} \\
-\texttt{NMASS \%d \%f \%f \%f} \\
-... \\
-\texttt{NMASS \%d \%f \%f \%f} \\
-\end{tcolorbox}
-
-MATLAB definition (for more added masses add lines to the added mass matrix):
-
-\begin{tcolorbox}
-\texttt{ndamp = [\%d, \%f, \%f, \%f; \\
-\%d, \%f, \%f, \%f; \\
-... \\
-\%d, \%f, \%f, \%f];}
-\end{tcolorbox}
-
-Keyword \texttt{NMASS} is not necessary in the input file, if there is no additional mass.
-
-{\it Keyword \texttt{NMASS} is not implemnted in the current version.}
 
 \newpage
 
